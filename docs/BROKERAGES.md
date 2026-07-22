@@ -78,6 +78,42 @@ Required `.env` variables:
 
 If you get errors after upgrading, try clearing your cookies in the `creds` folder and then trying again.
 
+### Moomoo
+Made using the official [moomoo OpenAPI](https://openapi.moomoo.com/moomoo-api-doc/en/) (`moomoo-api`) via the OpenD gateway.
+
+Required `.env` variables:
+- `OPEND_HOST` (Host where your OpenD gateway is running, defaults to `127.0.0.1` if empty)
+- `OPEND_PORT` (Port of your OpenD gateway, defaults to `11111` if empty)
+- `TRADING_PIN` (Your 6-digit moomoo trading PIN, required to unlock real-money trading)
+
+`.env` file format:
+- `MOOMOO=OPEND_HOST:OPEND_PORT:TRADING_PIN`
+- Using defaults: `MOOMOO=::123456`
+
+Setup steps:
+1. Download and install the [OpenD gateway](https://openapi.moomoo.com/moomoo-api-doc/en/intro/intro.html) (GUI or headless command-line version).
+2. Log in to OpenD with your moomoo account (first login on a new device requires a verification code in the moomoo app).
+3. Complete the API Questionnaire and Agreements in the moomoo app when prompted (one-time requirement before API trading is enabled).
+4. Leave OpenD running — the bot connects to it over TCP. If OpenD is not reachable, the bot reports an error and skips moomoo instead of waiting for it.
+
+Note 1: One OpenD instance corresponds to one moomoo login. To run multiple moomoo logins, run multiple OpenD instances on different ports and separate them with commas: `MOOMOO=127.0.0.1:11111:123456,127.0.0.1:11112:654321`.
+
+Note 2: If one moomoo login has multiple accounts (e.g. cash + margin), the bot automatically finds and uses all of them.
+
+### Plynk
+Made using the [Plynk-API](https://github.com/matthew55/Plynk-API) by [matthew55](https://github.com/matthew55). Go give them a ⭐
+
+Required `.env` variables:
+- `PLYNK_USERNAME`
+- `PLYNK_PASSWORD`
+
+`.env` file format:
+- `PLYNK=PLYNK_USERNAME:PLYNK_PASSWORD`
+
+Note 1: On first login, Plynk may require an SMS OTP code. When running the Discord bot, the code will be requested in your Discord channel. When running from the CLI, you will be prompted in the console. After the first login, session cookies are cached in the `creds` folder.
+
+Note 2: Plynk only supports market orders. For stocks under $1, the bot automatically falls back to Plynk's dollar-based (fractional) orders, since Plynk does not support share-quantity orders below $1.
+
 ### Public
 Made using the [Official Public Invest API Python SDK](https://github.com/PublicDotCom/publicdotcom-py). Go give them a ⭐
 

@@ -13,6 +13,8 @@ class BrokerName(StrEnum):
     FENNEL = "fennel"
     FIDELITY = "fidelity"
     FIRSTRADE = "firstrade"
+    MOOMOO = "moomoo"
+    PLYNK = "plynk"
     PUBLIC = "public"
     ROBINHOOD = "robinhood"
     SCHWAB = "schwab"
@@ -92,6 +94,26 @@ class FirstradeInfo(BrokerInfo):
     name: BrokerName = BrokerName.FIRSTRADE
     nicknames: tuple[str, ...] = field(default_factory=lambda: ("ft",))
     day1: bool = True
+    fast: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class MoomooInfo(BrokerInfo):
+    """Broker Information for MOOMOO."""
+
+    name: BrokerName = BrokerName.MOOMOO
+    nicknames: tuple[str, ...] = field(default_factory=lambda: ("mm",))
+    day1: bool = True
+    fast: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class PlynkInfo(BrokerInfo):
+    """Broker Information for PLYNK."""
+
+    name: BrokerName = BrokerName.PLYNK
+    nicknames: tuple[str, ...] = field(default_factory=lambda: ("pk",))
+    day1: bool = False
     fast: bool = True
 
 
@@ -207,6 +229,8 @@ class AllBrokersInfo:
             FennelInfo(),
             FidelityInfo(),
             FirstradeInfo(),
+            MoomooInfo(),
+            PlynkInfo(),
             PublicInfo(),
             RobinhoodInfo(),
             SchwabInfo(),

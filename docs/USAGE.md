@@ -53,6 +53,7 @@ Note: There are two special keywords you can use when specifying accounts: `all`
 - DSPAC
 - Fennel
 - Firstrade
+- Moomoo
 - Public
 - Schwab
 - SoFi
@@ -63,4 +64,4 @@ Note: There are two special keywords you can use when specifying accounts: `all`
 This is useful for brokers that provide quick turnaround times, hence the nickname "day 1".
 A couple other keywords that can be used:
 - `most`: will use every account you have setup except for vanguard.
-- `fast`: will use every "day 1" broker + robinhood.
+- `fast`: will use every "day 1" broker except Chase, Fennel, and SoFi, plus Robinhood, Tornado, and Plynk.
