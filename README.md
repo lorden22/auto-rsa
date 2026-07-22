@@ -43,6 +43,8 @@ While the project was created by me, lots of work has been put in by the communi
 | [Fennel](https://fennel.com/) | [@NelsonDane](https://github.com/NelsonDane) | [fennel-invest-api](https://github.com/NelsonDane/fennel-invest-api) | Official API | ✅ | ✅ |
 | [Fidelity](https://www.fidelity.com/) | [@kennyboy106](https://github.com/kennyboy106) | [fidelity-api](https://github.com/kennyboy106/fidelity-api) | Unofficial Playwright | ❌ | ❌ |
 | [Firstrade](https://www.firstrade.com/) | [@MaxxRK](https://github.com/MaxxRK/) | [firstrade-api](https://github.com/MaxxRK/firstrade-api) | Unofficial Requests | ✅ | ✅ |
+| [moomoo](https://www.moomoo.com/) | [moomoo OpenAPI](https://openapi.moomoo.com/moomoo-api-doc/en/) | [moomoo-api](https://pypi.org/project/moomoo-api/) | Official API (OpenD gateway) | ✅ | ✅ |
+| [Plynk](https://plynkinvest.com/) | [@matthew55](https://github.com/matthew55) | [Plynk-API](https://github.com/matthew55/Plynk-API) | Unofficial Requests | ✅ | ❌ |
 | [Public](https://public.com/) | [@PublicDotCom](https://github.com/PublicDotCom) | [publicdotcom-py](https://github.com/PublicDotCom/publicdotcom-py) | Official API Package | ✅ | ✅ |
 | [Robinhood](https://robinhood.com/) | [@jmfernandes](https://github.com/jmfernandes) | [robin_stocks](https://github.com/jmfernandes/robin_stocks) | Unofficial Requests | ✅ | ❌ |
 | [Schwab](https://www.schwab.com/) | [@itsjafer](https://github.com/itsjafer) | [schwab-api](https://github.com/itsjafer/schwab-api) | Unofficial Playwright | ✅ | ✅ |
@@ -56,3 +58,6 @@ While the project was created by me, lots of work has been put in by the communi
 
 ## Brokerage Setup Guides
 See the [Brokerage Setup Guides](docs/BROKERAGES.md) for detailed setup instructions for each brokerage.
+
+## How Many Accounts Can I Run?
+See [Account Limits Per Brokerage](docs/ACCOUNT_LIMITS.md) for how many accounts each brokerage allows per person, how to scale your total account count, and the associated ban risks.

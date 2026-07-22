@@ -62,6 +62,8 @@ try:
     from src.brokerages.fennel_api import fennel_holdings, fennel_init, fennel_transaction
     from src.brokerages.fidelity_api import fidelity_run
     from src.brokerages.firstrade_api import firstrade_holdings, firstrade_init, firstrade_transaction
+    from src.brokerages.moomoo_api import moomoo_cleanup, moomoo_holdings, moomoo_init, moomoo_transaction
+    from src.brokerages.plynk_api import plynk_holdings, plynk_init, plynk_transaction
     from src.brokerages.public_api import public_holdings, public_init, public_transaction
     from src.brokerages.robinhood_api import robinhood_holdings, robinhood_init, robinhood_transaction
     from src.brokerages.schwab_api import schwab_holdings, schwab_init, schwab_transaction
@@ -128,6 +130,10 @@ def fun_run(  # noqa: C901, PLR0912, PLR0915
                     )
                 case BrokerName.FIRSTRADE:
                     success = firstrade_init(bot_obj=bot_obj, loop=loop)
+                case BrokerName.MOOMOO:
+                    success = moomoo_init()
+                case BrokerName.PLYNK:
+                    success = plynk_init(bot_obj=bot_obj, loop=loop)
                 case BrokerName.PUBLIC:
                     success = public_init(loop=loop)
                 case BrokerName.ROBINHOOD:
@@ -193,6 +199,10 @@ def fun_run(  # noqa: C901, PLR0912, PLR0915
                         fennel_holdings(logged_in_broker, loop)
                     case BrokerName.FIRSTRADE:
                         firstrade_holdings(logged_in_broker, loop)
+                    case BrokerName.MOOMOO:
+                        moomoo_holdings(logged_in_broker, loop)
+                    case BrokerName.PLYNK:
+                        plynk_holdings(logged_in_broker, loop)
                     case BrokerName.PUBLIC:
                         public_holdings(logged_in_broker, loop)
                     case BrokerName.ROBINHOOD:
@@ -225,6 +235,10 @@ def fun_run(  # noqa: C901, PLR0912, PLR0915
                         fennel_transaction(logged_in_broker, order_obj, loop)
                     case BrokerName.FIRSTRADE:
                         firstrade_transaction(logged_in_broker, order_obj, loop)
+                    case BrokerName.MOOMOO:
+                        moomoo_transaction(logged_in_broker, order_obj, loop)
+                    case BrokerName.PLYNK:
+                        plynk_transaction(logged_in_broker, order_obj, loop)
                     case BrokerName.PUBLIC:
                         public_transaction(logged_in_broker, order_obj, loop)
                     case BrokerName.ROBINHOOD:
@@ -249,6 +263,12 @@ def fun_run(  # noqa: C901, PLR0912, PLR0915
             print(traceback.format_exc())
             print(f"Error with {broker}: {ex}")
             print(order_obj)
+        finally:
+            # Moomoo contexts hold live OpenD connections until explicitly closed
+            if broker_info.name == BrokerName.MOOMOO:
+                logged_in_moomoo = order_obj.get_logged_in(broker)
+                if logged_in_moomoo is not None:
+                    moomoo_cleanup(logged_in_moomoo)
         print()
 
     # Print final total value and closing message once after all brokers
